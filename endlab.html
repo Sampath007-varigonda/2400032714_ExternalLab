@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Feedback Form</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            width: 350px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            text-align: center; /* ensures everything stays in the middle */
+        }
+        .success {
+            color: green;
+            margin-top: 10px;
+            font-weight: bold;
+            display: none;
+        }
+        form {
+            text-align: left; /* form fields left aligned */
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Feedback Form</h2>
+
+    <form id="feedbackForm">
+        <label>Name:</label><br>
+        <input type="text" id="name" required><br><br>
+
+        <label>Course:</label><br>
+        <input type="text" id="course" required><br><br>
+
+        <label>Rating:</label><br>
+        <select id="rating" required>
+            <option value="">Select</option>
+            <option>1 - Poor</option>
+            <option>2 - Average</option>
+            <option>3 - Good</option>
+            <option>4 - Very Good</option>
+            <option>5 - Excellent</option>
+        </select><br><br>
+
+        <label>Upload File:</label><br>
+        <input type="file" id="fileUpload"><br><br>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <div id="successMsg" class="success">Feedback submitted successfully!</div>
+</div>
+
+<script>
+    document.getElementById("feedbackForm").addEventListener("submit", function(event) {
+        event.preventDefault(); 
+
+        let name = document.getElementById("name").value;
+        let course = document.getElementById("course").value;
+        let rating = document.getElementById("rating").value;
+        let file = document.getElementById("fileUpload").files[0];
+
+        console.log("Name:", name);
+        console.log("Course:", course);
+        console.log("Rating:", rating);
+        console.log("Uploaded File:", file ? file.name : "No file uploaded");
+
+        document.getElementById("successMsg").style.display = "block";
+    });
+</script>
+
+</body>
+</html>
